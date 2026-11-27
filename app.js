@@ -902,4 +902,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     syncAllHorseDropdowns();
     renderAllViews();
-});
+});// =========================================================================
+// 11. PROGRESSIVE WEB APP (Service Worker für Offline-Betrieb registrieren)
+// =========================================================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js')
+            .then(function () {
+                console.log('Stall-Tagebuch Offline-Modus aktiv.');
+            })
+            .catch(function (err) {
+                console.log('Service Worker Registrierung fehlgeschlagen:', err);
+            });
+    });
+}
