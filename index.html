@@ -1,156 +1,338 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Stall-Tagebuch</title>
-	<!-- Verknüpfung zur externen CSS-Datei -->
-	<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stall-Tagebuch</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-	<!-- Kopfbereich mit Titel und globaler Datumsauswahl -->
-	<header class="app-header">
-		<div class="header-content">
-			<h1>🐴 Stall-Tagebuch</h1>
-			<div class="date-picker-wrapper">
-				<label for="entry-date">Datum:</label>
-				<input type="date" id="entry-date" required>
-			</div>
-		</div>
+    <!-- Kopfbereich mit Titel, Pferdeauswahl und Datum -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand">
+                <h1>🐴 Stall-Tagebuch</h1>
+                <span id="profile-badge" class="profile-badge"></span>
+            </div>
 
-		<!-- Tab-Navigation zum Umschalten der Kategorien (Single-Page-Prinzip) -->
-		<nav class="tab-nav">
-			<button type="button" class="tab-btn active" data-target="sec-training">🏇 Training</button>
-			<button type="button" class="tab-btn" data-target="sec-feed">🌾 Futter</button>
-			<button type="button" class="tab-btn" data-target="sec-health">🩺 Gesundheit</button>
-		</nav>
-	</header>
+            <div class="global-controls">
+                <div class="control-pill">
+                    <label for="active-horse-select">Pferd:</label>
+                    <select id="active-horse-select"></select>
+                </div>
+                <div class="control-pill">
+                    <label for="entry-date">Datum:</label>
+                    <input type="date" id="entry-date" required>
+                </div>
+            </div>
+        </div>
 
-	<!-- Hauptbereich mit Formularen und Verlauf -->
-	<main class="app-main">
+        <!-- 6er Tab-Navigation (3x2 Raster) -->
+        <nav class="tab-nav">
+            <button type="button" class="tab-btn active" data-target="sec-training">🏇 Training</button>
+            <button type="button" class="tab-btn" data-target="sec-feed">🌾 Futter</button>
+            <button type="button" class="tab-btn" data-target="sec-health">🩺 Gesundheit</button>
+            <button type="button" class="tab-btn" data-target="sec-calendar">📅 Kalender</button>
+            <button type="button" class="tab-btn" data-target="sec-planner">🗓️ Wochenplan</button>
+            <button type="button" class="tab-btn" data-target="sec-profile">👤 Profil</button>
+        </nav>
+    </header>
 
-		<!-- 1. Sektion: Sport & Training (Standardmäßig sichtbar durch "active") -->
-		<section id="sec-training" class="tab-section active">
-			<h2>Training eintragen</h2>
-			<form id="form-training">
-				<div class="form-group">
-					<label for="sport-type">Sportart</label>
-					<select id="sport-type" required>
-						<option value="Ausritt">Ausritt</option>
-						<option value="Springen">Springen</option>
-						<option value="Longieren">Longieren</option>
-						<option value="Reitstunde">Reitstunde</option>
-						<option value="Freies Reiten">Freies Reiten</option>
-					</select>
-				</div>
+    <main class="app-main">
 
-				<div class="form-row">
-					<div class="form-group">
-						<label for="sport-duration">Dauer (Minuten)</label>
-						<input type="number" id="sport-duration" min="5" max="300" step="5" placeholder="z. B. 45" required>
-					</div>
-					<div class="form-group">
-						<label for="sport-intensity">Intensität</label>
-						<select id="sport-intensity" required>
-							<option value="Leicht">Leicht (Locker)</option>
-							<option value="Mittel" selected>Mittel (Arbeitsphase)</option>
-							<option value="Hoch">Hoch (Schweres Training)</option>
-						</select>
-					</div>
-				</div>
+        <!-- 1. SEKTION: TRAINING -->
+        <section id="sec-training" class="tab-section active">
+            <h2>Training eintragen</h2>
+            <form id="form-training">
+                <div class="form-group">
+                    <label for="sport-type">Sportart</label>
+                    <select id="sport-type" required>
+                        <option value="Ausritt">Ausritt</option>
+                        <option value="Springen">Springen</option>
+                        <option value="Longieren">Longieren</option>
+                        <option value="Reitstunde">Reitstunde</option>
+                        <option value="Freies Reiten">Freies Reiten</option>
+                    </select>
+                </div>
 
-				<div class="form-group">
-					<label for="horse-mood">Verhalten & Gefühl des Pferdes</label>
-					<select id="horse-mood" required>
-						<option value="Motiviert & losgelassen">Motiviert & losgelassen</option>
-						<option value="Entspannt & brav">Entspannt & brav</option>
-						<option value="Guckig / Schreckhaft">Guckig / Schreckhaft</option>
-						<option value="Triebig / Müde">Triebig / Müde</option>
-						<option value="Spannig / Klemmig">Spannig / Klemmig</option>
-					</select>
-				</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sport-duration">Dauer (Minuten)</label>
+                        <input type="number" id="sport-duration" min="5" max="300" step="5" placeholder="z. B. 45" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sport-intensity">Intensität</label>
+                        <select id="sport-intensity" required>
+                            <option value="Leicht">Leicht (Locker)</option>
+                            <option value="Mittel" selected>Mittel (Arbeitsphase)</option>
+                            <option value="Hoch">Hoch (Schweres Training)</option>
+                        </select>
+                    </div>
+                </div>
 
-				<div class="form-group">
-					<label for="sport-notes">Notizen zum Training (optional)</label>
-					<textarea id="sport-notes" rows="2" placeholder="Besondere Lektionen, Gelände-Bedingungen..."></textarea>
-				</div>
+                <div class="form-group">
+                    <label for="horse-mood">Verhalten &amp; Gefühl des Pferdes</label>
+                    <select id="horse-mood" required>
+                        <option value="Motiviert &amp; losgelassen">Motiviert &amp; losgelassen</option>
+                        <option value="Entspannt &amp; brav">Entspannt &amp; brav</option>
+                        <option value="Guckig / Schreckhaft">Guckig / Schreckhaft</option>
+                        <option value="Triebig / Müde">Triebig / Müde</option>
+                        <option value="Spannig / Klemmig">Spannig / Klemmig</option>
+                    </select>
+                </div>
 
-				<button type="submit" class="btn-primary">Training speichern</button>
-			</form>
-		</section>
+                <div class="form-group">
+                    <label for="sport-notes">Notizen zum Training (optional)</label>
+                    <textarea id="sport-notes" rows="2" placeholder="Besondere Lektionen, Gelände-Bedingungen..."></textarea>
+                </div>
 
-		<!-- 2. Sektion: Fütterung -->
-		<section id="sec-feed" class="tab-section">
-			<h2>Futterration eintragen</h2>
-			<form id="form-feed">
-				<div class="form-row">
-					<div class="form-group">
-						<label for="feed-type">Futterart</label>
-						<input type="text" id="feed-type" placeholder="z. B. Heu, Hafer, Mash, Mineralfutter" required>
-					</div>
-					<div class="form-group">
-						<label for="feed-weight">Menge pro Tag</label>
-						<input type="number" id="feed-weight" min="0" step="0.05" placeholder="z. B. 1.5" required>
-					</div>
-					<div class="form-group">
-						<label for="feed-unit">Einheit</label>
-						<select id="feed-unit">
-							<option value="kg">Kilogramm (kg)</option>
-							<option value="g">Gramm (g)</option>
-						</select>
-					</div>
-				</div>
+                <button type="submit" class="btn-primary">Training speichern</button>
+            </form>
+        </section>
 
-				<button type="submit" class="btn-primary">Futter speichern</button>
-			</form>
-		</section>
+        <!-- 2. SEKTION: FUTTER -->
+        <section id="sec-feed" class="tab-section">
+            <h2>Futterration eintragen</h2>
+            <form id="form-feed">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="feed-type">Futterart</label>
+                        <input type="text" id="feed-type" placeholder="z. B. Heu, Hafer, Mash, Mineralfutter" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feed-weight">Menge pro Tag</label>
+                        <input type="number" id="feed-weight" min="0" step="0.05" placeholder="z. B. 1.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feed-unit">Einheit</label>
+                        <select id="feed-unit">
+                            <option value="kg">Kilogramm (kg)</option>
+                            <option value="g">Gramm (g)</option>
+                        </select>
+                    </div>
+                </div>
 
-		<!-- 3. Sektion: Gesundheit -->
-		<section id="sec-health" class="tab-section">
-			<h2>Gesundheitsdaten eintragen</h2>
-			<form id="form-health">
-				<div class="form-group">
-					<label for="health-category">Kategorie</label>
-					<select id="health-category" required>
-						<option value="Impfung">Impfung</option>
-						<option value="Verletzung / Lahmheit">Verletzung / Lahmheit</option>
-						<option value="Wurmkur">Wurmkur</option>
-						<option value="Hufschmied / Hufpflege">Hufschmied / Hufpflege</option>
-						<option value="Zahnarzt / Osteopathie">Zahnarzt / Osteopathie</option>
-					</select>
-				</div>
+                <button type="submit" class="btn-primary">Futter speichern</button>
+            </form>
+        </section>
 
-				<div class="form-group">
-					<label for="health-details">Befund / Details / Medikament</label>
-					<textarea id="health-details" rows="3" placeholder="Was wurde gemacht oder festgestellt?" required></textarea>
-				</div>
+        <!-- 3. SEKTION: GESUNDHEIT -->
+        <section id="sec-health" class="tab-section">
+            <h2>Gesundheitsdaten eintragen</h2>
+            <form id="form-health">
+                <div class="form-group">
+                    <label for="health-category">Kategorie</label>
+                    <select id="health-category" required>
+                        <option value="Impfung">Impfung</option>
+                        <option value="Verletzung / Lahmheit">Verletzung / Lahmheit</option>
+                        <option value="Wurmkur">Wurmkur</option>
+                        <option value="Hufschmied / Hufpflege">Hufschmied / Hufpflege</option>
+                        <option value="Zahnarzt / Osteopathie">Zahnarzt / Osteopathie</option>
+                    </select>
+                </div>
 
-				<button type="submit" class="btn-primary">Gesundheitseintrag speichern</button>
-			</form>
-		</section>
+                <div class="form-group">
+                    <label for="health-details">Befund / Details / Medikament</label>
+                    <textarea id="health-details" rows="3" placeholder="Was wurde gemacht oder festgestellt?" required></textarea>
+                </div>
 
-		<!-- Chronologisches Tagebuch (Logbuch für alle Einträge) -->
-		<section class="logbook-section">
-			<div class="logbook-header">
-				<h2>Tagebuch-Verlauf</h2>
-				<select id="filter-category">
-					<option value="all">Alle Einträge anzeigen</option>
-					<option value="training">Nur Training</option>
-					<option value="feed">Nur Futter</option>
-					<option value="health">Nur Gesundheit</option>
-				</select>
-			</div>
+                <button type="submit" class="btn-primary">Gesundheitseintrag speichern</button>
+            </form>
+        </section>
 
-			<!-- In diesen Container fügt JavaScript später die gespeicherten Karten ein -->
-			<div id="entries-list" class="entries-container">
-				<p class="empty-state">Noch keine Einträge vorhanden.</p>
-			</div>
-		</section>
+        <!-- 4. SEKTION: TRAININGSKALENDER -->
+        <section id="sec-calendar" class="tab-section">
+            <div class="section-header-row">
+                <h2>Trainingskalender</h2>
+                <select id="cal-horse-filter" class="compact-select">
+                    <option value="all">Alle Pferde</option>
+                </select>
+            </div>
 
-	</main>
+            <div class="calendar-controls">
+                <button type="button" id="cal-prev-month" class="btn-secondary">◀ Zurück</button>
+                <h3 id="cal-month-label">Monat Jahr</h3>
+                <button type="button" id="cal-next-month" class="btn-secondary">Weiter ▶</button>
+            </div>
 
-	<!-- Verknüpfung zur JavaScript-Datei ganz am Ende des Bodys -->
-	<script src="app.js"></script>
+            <div class="calendar-legend">
+                <span><span class="legend-dot solid"></span> Absolviertes Training</span>
+                <span><span class="legend-dot dashed"></span> Geplantes Training</span>
+            </div>
+
+            <div class="calendar-weekdays">
+                <div>Mo</div>
+                <div>Di</div>
+                <div>Mi</div>
+                <div>Do</div>
+                <div>Fr</div>
+                <div>Sa</div>
+                <div>So</div>
+            </div>
+
+            <!-- Dynamische Tage werden per JS eingefügt -->
+            <div id="calendar-grid" class="calendar-grid"></div>
+
+            <!-- Detailansicht beim Klick auf einen Tag -->
+            <div id="calendar-day-details" class="calendar-day-details">
+                <p class="empty-state">Klicke auf einen Tag im Kalender, um die Trainingsdetails zu sehen.</p>
+            </div>
+        </section>
+
+        <!-- 5. SEKTION: WOCHENPLANER & .ICS EXPORT -->
+        <section id="sec-planner" class="tab-section">
+            <h2>Wochenplan &amp; Kalender-Export</h2>
+            <p class="section-hint">Plane deine Trainings für die kommende Woche und lade sie als .ics-Datei für Google Kalender, Apple Kalender oder Outlook herunter.</p>
+
+            <form id="form-plan">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="plan-horse">Pferd</label>
+                        <select id="plan-horse" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-sport">Geplante Sportart</label>
+                        <select id="plan-sport" required>
+                            <option value="Ausritt">Ausritt</option>
+                            <option value="Springen">Springen</option>
+                            <option value="Longieren">Longieren</option>
+                            <option value="Reitstunde">Reitstunde</option>
+                            <option value="Freies Reiten">Freies Reiten</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="plan-date">Datum</label>
+                        <input type="date" id="plan-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-time">Uhrzeit</label>
+                        <input type="time" id="plan-time" value="17:00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plan-duration">Dauer (Min.)</label>
+                        <input type="number" id="plan-duration" min="10" max="240" step="5" value="45" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="plan-notes">Trainingsziel / Notiz (optional)</label>
+                    <input type="text" id="plan-notes" placeholder="z. B. Stangenarbeit, lockere Geländerunde">
+                </div>
+
+                <button type="submit" class="btn-primary">Training einplanen</button>
+            </form>
+
+            <div class="planner-list-header">
+                <h3>Anstehende geplante Trainings</h3>
+                <button type="button" id="btn-export-ics" class="btn-export">📥 Alle als Kalenderdatei (.ics) laden</button>
+            </div>
+
+            <div id="planned-list" class="entries-container">
+                <p class="empty-state">Noch keine Trainings eingeplant.</p>
+            </div>
+        </section>
+
+        <!-- 6. SEKTION: PROFIL, PFERDE & FARBMODUS -->
+        <section id="sec-profile" class="tab-section">
+            <h2>Profil &amp; Einstellungen</h2>
+
+            <!-- Profilname & Farbmodus -->
+            <form id="form-profile-settings" class="profile-block">
+                <div class="form-group">
+                    <label for="profile-name">Dein Profil- oder Stallname</label>
+                    <input type="text" id="profile-name" placeholder="z. B. Reitstall Musterhof oder dein Name">
+                </div>
+
+                <div class="form-group">
+                    <label>Farbliche Markierung im Tagebuch &amp; Kalender</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="color-mode" value="horse" checked>
+                            <span><strong>Farbe je Pferd</strong> (jedes Pferd hat eine eigene Kennfarbe)</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="color-mode" value="category">
+                            <span><strong>Farbe je Funktion</strong> (eigene Farben für Training, Futter, Gesundheit)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Funktionsfarben (werden bei Modus "category" eingeblendet) -->
+                <div id="category-colors-box" class="category-colors-box hidden">
+                    <p class="sub-label">Farben für die Funktionen wählen:</p>
+                    <div class="color-grid">
+                        <label class="color-picker-item">
+                            <span>🏇 Training</span>
+                            <input type="color" id="color-training" value="#3b82f6">
+                        </label>
+                        <label class="color-picker-item">
+                            <span>🌾 Futter</span>
+                            <input type="color" id="color-feed" value="#f59e0b">
+                        </label>
+                        <label class="color-picker-item">
+                            <span>🩺 Gesundheit</span>
+                            <input type="color" id="color-health" value="#ef4444">
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Profil &amp; Farbmodus speichern</button>
+            </form>
+
+            <!-- Pferdeverwaltung (Max. 4 Pferde) -->
+            <div class="profile-block">
+                <div class="section-header-row">
+                    <h3>Deine Pferde (<span id="horse-count">1</span> / 4)</h3>
+                </div>
+
+                <div id="horses-list" class="horses-list"></div>
+
+                <form id="form-add-horse" class="add-horse-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-horse-name">Neues Pferd anlegen</label>
+                            <input type="text" id="new-horse-name" placeholder="Name des Pferdes" required>
+                        </div>
+                        <div class="form-group color-field">
+                            <label for="new-horse-color">Pferdefarbe</label>
+                            <input type="color" id="new-horse-color" value="#10b981">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-secondary full-width">+ Pferd hinzufügen</button>
+                </form>
+
+                <p id="horse-limit-hint" class="limit-hint hidden">Maximal 4 Pferde im Profil erreicht. Lösche ein Pferd, um ein neues anzulegen.</p>
+            </div>
+        </section>
+
+        <!-- CHRONOLOGISCHES LOGBUCH -->
+        <section class="logbook-section">
+            <div class="logbook-header">
+                <h2>Tagebuch-Verlauf</h2>
+                <div class="logbook-filters">
+                    <select id="filter-horse" class="compact-select">
+                        <option value="all">Alle Pferde</option>
+                    </select>
+                    <select id="filter-category" class="compact-select">
+                        <option value="all">Alle Kategorien</option>
+                        <option value="training">Nur Training</option>
+                        <option value="feed">Nur Futter</option>
+                        <option value="health">Nur Gesundheit</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="entries-list" class="entries-container">
+                <p class="empty-state">Noch keine Einträge vorhanden.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
 </body>
 </html>
